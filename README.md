@@ -62,6 +62,7 @@ This library is the official Flutter SDK of Related Digital.
 
 ## Requirements
 
+- Flutter 3.41 or later (3.44 or later recommended: Swift Package Manager is on by default)
 - iOS 15.0 or later
 - Android API level 21 or later
 
@@ -75,9 +76,11 @@ This library is the official Flutter SDK of Related Digital.
 
 ```yaml
 dependencies:
-    relateddigital_flutter: ^0.8.3
+    relateddigital_flutter: ^0.9.0
 ```
 - Run `flutter pub get`
+
+- Upgrading an existing iOS app from 0.8.x or older? Follow the [Swift Package Manager migration guide](MIGRATION.md).
 
 - Import the package:
 
@@ -160,11 +163,17 @@ plugins {
 
 ### iOS
 
-- Change the ios platform version to 15.0 or higher in `Podfile`
+The native iOS SDKs are installed with **Swift Package Manager (SPM)**. CocoaPods trunk has been read-only since 2 December 2026, so new native versions are no longer published there. If your app still uses CocoaPods, see the [migration guide](MIGRATION.md).
 
-```ruby
-platform :ios, '15.0'
+- Make sure SPM is on. It is on by default in Flutter 3.44 and later. For Flutter 3.41–3.43, or if you turned it off before, run:
+
+```bash
+flutter config --enable-swift-package-manager
 ```
+
+- Set the iOS deployment target of the **Runner** project and target to **15.0** or higher.
+
+- Run `flutter build ios --config-only` once. Flutter adds the plugin, **VisilabsIOS** and **Euromsg** to Runner; you do not need to add them yourself.
 
 - In your project directory, open the file `ios/Runner.xcworkspace` with Xcode.
 
@@ -174,23 +183,13 @@ platform :ios, '15.0'
 
 - In Xcode, add a new **Notification Service Extension** target and name it **NotificationService**. NotificationServiceExtension allows your iOS application to receive rich notifications with images, videos, and badges. It's also required for Related Digital's analytics features and to store and access notification payloads of the last 30 days.
 
-- In your podfile, add below section and then run `pod install`.
-```ruby
-target 'NotificationService' do
-	use_frameworks!
-	pod 'Euromsg'
-end
+- Add the **Euromsg** package to the extension. Extension targets do not get the plugin's packages automatically.
+    - In Xcode, choose **File > Add Package Dependencies...**
+    - Enter `https://github.com/relateddigital/euromessage-ios.git`
+    - Set **Dependency Rule** to **Up to Next Major Version** and enter `2.8.8`. The plugin decides the exact version, so you do not have to change this on every plugin update.
+    - Add the **Euromsg** product to the **NotificationService** target. Do not add it to Runner.
 
-post_install do |installer|
-  installer.pods_project.targets.each do |target|
-    flutter_additional_ios_build_settings(target)
-    target.build_configurations.each do |config|
-		config.build_settings['APPLICATION_EXTENSION_API_ONLY'] = 'No'
-	end
-  end
-end
-```
-- Set **NotificationService** target's deployment target to iOS 11.
+- Set **NotificationService** target's deployment target to iOS 15.0.
   
 - Replace **NotificationService.swift** file content with the code below.
 
@@ -373,14 +372,8 @@ To be able to receive push notifications with carousel, follow the steps below.
 
 #### IOS
 - In Xcode, add a new **Notification Content Extension** target and name it **NotificationContent**.
-- In your podfile, add below section and then run `pod install`.
-```ruby
-target 'NotificationContent' do
-	use_frameworks!
-	pod 'Euromsg'
-end
-```
-- Set **NotificationContent** target's deployment target to iOS 11.
+- Select the **NotificationContent** target, go to **General > Frameworks and Libraries**, click **+** and add **Euromsg**. If it is not in the list, add the package first as described in the [iOS setup](#ios).
+- Set **NotificationContent** target's deployment target to iOS 15.0.
 - Delete **MainInterface.storyboard** and **NotificationContent.swift** files. Then create a swift file named **EMNotificationViewController.swift** under the NotificationContent folder.
 - Replace **EMNotificationViewController.swift** file content with the code below.
 ```swift
@@ -667,7 +660,7 @@ import relateddigital_flutter
 }
 ```
 
-If `import relateddigital_flutter` is not available from Runner, set Runner `IPHONEOS_DEPLOYMENT_TARGET` to **15.0** (or add `pod 'Euromsg'` to Runner and call `Euromsg.handlePush(pushDictionary:)` / `Euromsg.registerToken(tokenData:)`). Only forward when `userInfo["emPushSp"]` or `userInfo["pushId"]` is present, and then complete the handler yourself without `super`.
+If `import relateddigital_flutter` is not available from Runner, set Runner `IPHONEOS_DEPLOYMENT_TARGET` to **15.0** and run `flutter build ios --config-only` again. Only forward when `userInfo["emPushSp"]` or `userInfo["pushId"]` is present, and then complete the handler yourself without `super`.
 
 Call `super` in `didRegisterForRemoteNotificationsWithDeviceToken` so other Flutter plugins still receive the APNs token. For `didReceive` / `willPresent`, either `super` plus the first-wins wrapper above, or complete once yourself with no `super` — not both.
 
@@ -709,7 +702,7 @@ class NotificationService: UNNotificationServiceExtension {
 }
 ```
 
-Add `pod 'Firebase/Messaging'` (or the version your app already uses) to the `NotificationService` target next to `pod 'Euromsg'`. For any other provider, use that SDK’s NSE helper in the `else` branch instead of `Messaging.serviceExtension()`.
+Add the **FirebaseMessaging** product of `https://github.com/firebase/firebase-ios-sdk` to the `NotificationService` target next to **Euromsg**. Use **Up to Next Major Version** with the Firebase major version your `firebase_messaging` plugin uses. For any other provider, use that SDK’s NSE helper in the `else` branch instead of `Messaging.serviceExtension()`.
 
 If you only use Related Digital push, keep the [default NotificationService example](#ios) (`Euromsg.didReceive` for every payload). Do not add Firebase to the extension unless another provider needs it.
 
@@ -911,12 +904,9 @@ There are 9 types of **in-app messages**:
 | ![nps](https://github.com/relateddigital/relateddigital-flutter/blob/master/screenshots/inappnotification/nps.png)                   | ![nps_with_numbers](https://github.com/relateddigital/relateddigital-flutter/blob/master/screenshots/inappnotification/alert.png)   | ![nps_with_numbers](https://github.com/relateddigital/relateddigital-flutter/blob/master/screenshots/inappnotification/nps_with_numbers.png) |
 
 ### Story
-Follow the step below to add a countdown to your stories.
-
 **iOS**
 
-Add below lines to your project target's `Build Phases`->`Copy Bundle Resources` section. Select `Create folder references` when prompted.
-  * `Pods/VisilabsIOS/Sources/TargetingAction/Story/Views/timerView/timerView.xib`
+No special installation required. If you added `timerView.xib` from the `Pods` folder to `Copy Bundle Resources` for an older version, remove it.
 
 **Android**
 
