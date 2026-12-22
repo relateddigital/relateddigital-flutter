@@ -1,5 +1,7 @@
 # Migrating to 0.9.0 (Swift Package Manager)
 
+[Türkçe kısa özet](MIGRATION.tr.md)
+
 CocoaPods trunk has been read-only since 2 December 2026. New versions of VisilabsIOS and Euromsg can no longer be published there, so `relateddigital_flutter` 0.9.0 installs them with Swift Package Manager (SPM) only. The plugin no longer has a podspec.
 
 Your Dart code and your Android integration do not change. If you update Flutter, an old Android project may also need newer build tools. Flutter 3.44 needs at least Gradle 8.7, Android Gradle Plugin 8.6 and Kotlin 2.0, and shows an error with the file to change.

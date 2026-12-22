@@ -80,7 +80,7 @@ dependencies:
 ```
 - Run `flutter pub get`
 
-- Upgrading an existing iOS app from 0.8.x or older? Follow the [Swift Package Manager migration guide](MIGRATION.md).
+- Upgrading an existing iOS app from 0.8.x or older? Follow the [Swift Package Manager migration guide](MIGRATION.md). ([Türkçe kısa özet](MIGRATION.tr.md))
 
 - Import the package:
 
