@@ -136,7 +136,6 @@ plugins {
 ```xml
 
 <meta-data android:name="GoogleAppAlias" android:value="google-app-alias" />
-<meta-data android:name="HuaweiAppAlias" android:value="huawei-app-alias" />
 
 <meta-data android:name="VisilabsOrganizationID" android:value="VisilabsOrganizationID" />
 <meta-data android:name="VisilabsSiteID" android:value="VisilabsSiteID" />
@@ -157,8 +156,6 @@ plugins {
 ```
 
 - Add `google-services.json` file to your application’s `app` directory.
-
-- If your app supports `HMS` add `agconnect-services.json` file to your application’s `app` directory.
 
 
 ### iOS
@@ -308,7 +305,7 @@ void initState() {
 Future<void> initLib() async {
   var initRequest = RDInitRequestModel(
     appAlias: Platform.isIOS ? 'ios-app-alias' : 'android-app-alias',
-    huaweiAppAlias: 'huawei-app-alias', // pass empty String if your app does not support HMS
+    huaweiAppAlias: '', // required, always pass an empty String
     androidPushIntent: 'com.test.MainActivity', // Android only
     organizationId: 'ORG_ID',
     siteId: 'SITE_ID',
@@ -1195,7 +1192,7 @@ visilabs parametreleri boş geliyor ise initVisilabs çağırılmasın
 
 ya da init metoduna bunlarla ilgili bool parametre ekleyelim.
 
-FirebaseOperations.java ve HuaweiOperations.java altında eğer visilabs de kullanılıyor ise 
+FirebaseOperations.java altında eğer visilabs de kullanılıyor ise 
 token için customEvent metodu çağırılabilir düşün?
 
 login and signUp metodları SDK'ya eklenmeli
@@ -1220,7 +1217,6 @@ BU KEYİ EKLEMEYİNCE EUROMSG REQUESTLERİ GİTMİYOR
 
 ## ANDROID
 
-huawei kısmını da test et
 
 
 
