@@ -64,7 +64,7 @@ This library is the official Flutter SDK of Related Digital.
 
 - Flutter 3.41 or later (3.44 or later recommended: Swift Package Manager is on by default)
 - iOS 15.0 or later
-- Android API level 21 or later
+- Android API level 23 or later
 
 
 
@@ -123,9 +123,9 @@ plugins {
 }
 ```
 
-- Change your minSdkVersion to 21.
+- Set your minSdkVersion to 23 or higher. The Flutter default (`flutter.minSdkVersion`) is fine.
 
-- Change your targetSdkVersion and compileSdkVersion to 34.
+- Set your targetSdkVersion and compileSdkVersion to 34 or higher.
 
 
 - **Do not** add `EuroFirebaseMessagingService` or any other `com.google.firebase.MESSAGING_EVENT` service for Related Digital. The plugin already registers `com.relateddigital.flutter.RelatedDigitalMessagingService` through its own AndroidManifest. Adding a second FCM service in your app manifest will compete with it and one of the two will silently stop receiving messages. If an older README led you to declare `EuroFirebaseMessagingService` in the app, remove it.
@@ -163,7 +163,7 @@ plugins {
 
 ### iOS
 
-The native iOS SDKs are installed with **Swift Package Manager (SPM)**. CocoaPods trunk has been read-only since 2 December 2026, so new native versions are no longer published there. If your app still uses CocoaPods, see the [migration guide](MIGRATION.md).
+The native iOS SDKs are installed with **Swift Package Manager (SPM)** only. CocoaPods is not supported from version 0.9.0. If your app still uses CocoaPods, follow the [migration guide](MIGRATION.md).
 
 - Make sure SPM is on. It is on by default in Flutter 3.44 and later. For Flutter 3.41–3.43, or if you turned it off before, run:
 
@@ -1236,24 +1236,6 @@ Geofence için de bir şeyler eklenmesi gerekiyor.
 
 
 ## IOS
-
-Runner.xcworkspace aç
-bütün targets için ios deployment target'ı 9.0'dan 10.0'a çıkar
-bütün targets'lar için deployment info'yu 9.0'dan 10.0'a çıkar
-Pods TARGETS Flutter Build Settings iOS Deployment Target'ları 8.0'dan 10.0'a çıkar
-
-bütüb target'larda team olarak visilabs admin'i seç
-
-
-
-example podfile # platform :ios, 9 u '10.0' a çektim.
-2. satırdaki comment'i kaldır
-example podfile son kısmı değiştirdim.
-
-
-
-
-podfile ve podspec'leri düzelt.
 
 <array>
     <string>fetch</string>

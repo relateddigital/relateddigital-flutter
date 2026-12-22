@@ -276,9 +276,9 @@ RDInitRequestModel(
 
 ## 0.9.0
 
-- iOS: The plugin now supports Swift Package Manager (SPM), which replaces CocoaPods as the recommended installation method. Existing apps should follow [MIGRATION.md](MIGRATION.md).
+- **Breaking:** iOS now uses Swift Package Manager (SPM) only. CocoaPods support and the podspec were removed. Existing apps should follow [MIGRATION.md](MIGRATION.md).
 - **Breaking:** Requires Flutter 3.41 or later. Apps on older Flutter versions stay on 0.8.3.
 - **Breaking:** iOS apps with a Notification Service or Notification Content extension must add the `Euromsg` Swift package to those targets when they move to SPM.
-- iOS: Updated VisilabsIOS to 4.5.8 and Euromsg to 2.8.8. Euromsg 2.8.8 is required for carousel notifications to work with SPM.
+- iOS: Updated VisilabsIOS to 4.5.9 and Euromsg to 2.8.8. Euromsg 2.8.8 is required for carousel notifications to work with SPM.
 - iOS: Removed the Objective-C `RelatedDigitalPlugin` class. The plugin class is `SwiftRelatedDigitalPlugin`; apps that use `GeneratedPluginRegistrant` do not need to change anything.
-- Android: Updated visilabs-android to 6.7.9.
+- Android: Updated visilabs-android to 6.7.9 and euromessage-android to 0.10.003.

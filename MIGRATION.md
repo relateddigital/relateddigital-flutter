@@ -1,8 +1,8 @@
 # Migrating to 0.9.0 (Swift Package Manager)
 
-CocoaPods trunk has been read-only since 2 December 2026. New versions of VisilabsIOS and Euromsg can no longer be published there, so `relateddigital_flutter` 0.9.0 installs them with Swift Package Manager (SPM).
+CocoaPods trunk has been read-only since 2 December 2026. New versions of VisilabsIOS and Euromsg can no longer be published there, so `relateddigital_flutter` 0.9.0 installs them with Swift Package Manager (SPM) only. The plugin no longer has a podspec.
 
-Your Dart code does not change. Android does not change.
+Your Dart code and your Android integration do not change. If you update Flutter, an old Android project may also need newer build tools. Flutter 3.44 needs at least Gradle 8.7, Android Gradle Plugin 8.6 and Kotlin 2.0, and shows an error with the file to change.
 
 ## Do I have to migrate?
 
@@ -11,7 +11,7 @@ Your Dart code does not change. Android does not change.
 | Stays on 0.8.3 or older | Nothing. Versions already on CocoaPods trunk can still be installed, but you will not get new native iOS versions. |
 | Moves to 0.9.0, without notification extensions | Steps 1, 2 and 5 |
 | Moves to 0.9.0, with **NotificationService** or **NotificationContent** | All steps |
-| Moves to 0.9.0 but must stay on CocoaPods for now | See [Staying on CocoaPods](#staying-on-cocoapods) |
+| Cannot turn SPM on yet | Stay on 0.8.3. Version 0.9.0 does not build without SPM. |
 
 ## Steps
 
@@ -74,21 +74,11 @@ flutter build ios
 
 Then check on a real device: a normal push, a push with an image, a carousel push, and one in-app message.
 
-## Staying on CocoaPods
-
-This is a temporary option. VisilabsIOS 4.5.8 is not on CocoaPods trunk, so `pod install` fails unless you point it to the Git tag. Turn SPM off with `flutter config --no-enable-swift-package-manager` and add this line to the `Runner` target in `ios/Podfile`:
-
-```ruby
-pod 'VisilabsIOS', :git => 'https://github.com/relateddigital/visilabs-ios.git', :tag => '4.5.8'
-```
-
-Then run `pod update VisilabsIOS Euromsg`. When a later plugin version needs a newer VisilabsIOS, change the tag to the version in the plugin's `relateddigital_flutter.podspec`.
-
 ## Common errors
 
 | Error | Fix |
 |--|--|
 | `No such module 'Euromsg'` in an extension | Step 4 was not done for that target. |
 | `requires minimum platform version 15.0` | Do step 2 for all targets, then run `flutter build ios --config-only`. |
-| `CocoaPods could not find compatible versions for pod "VisilabsIOS"` | SPM is off. Turn it on (step 1) or see [Staying on CocoaPods](#staying-on-cocoapods). |
+| `The following plugin(s) are only compatible with Swift Package Manager` | SPM is off. Do step 1. Also check that your app's `pubspec.yaml` does not contain `enable-swift-package-manager: false`. |
 | `Pods/VisilabsIOS/...xib` not found | Remove the old XIB files (step 3). |

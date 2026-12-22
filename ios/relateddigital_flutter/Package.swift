@@ -13,8 +13,7 @@ let package = Package(
     ],
     dependencies: [
         .package(name: "FlutterFramework", path: "../FlutterFramework"),
-        // Keep these versions in sync with relateddigital_flutter.podspec.
-        .package(url: "https://github.com/relateddigital/visilabs-ios.git", exact: "4.5.8"),
+        .package(url: "https://github.com/relateddigital/visilabs-ios.git", exact: "4.5.9"),
         // 2.8.8 is the first version that finds the carousel XIBs when built with SPM.
         .package(url: "https://github.com/relateddigital/euromessage-ios.git", exact: "2.8.8"),
     ],
