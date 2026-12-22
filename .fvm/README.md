@@ -2,12 +2,12 @@
 
 | Flavor | Flutter | When |
 |--------|---------|------|
-| `cocoapods` (default) | 3.32.8 | `master` / CocoaPods |
-| `spm` | 3.44.8 | SPM branch |
+| `cocoapods` | 3.32.8 | plugin 0.8.x / CocoaPods |
+| `spm` (default) | 3.44.8 | plugin 0.9.0+ / SPM |
 
 ```bash
-fvm use cocoapods          # 3.32.8 — master
-fvm use spm                # 3.44.8 — SPM
+fvm use cocoapods          # 3.32.8 — plugin 0.8.x
+fvm use spm                # 3.44.8 — plugin 0.9.0+
 # or without FVM:
 #   /usr/local/flutter/bin/flutter   (3.32.8)
 ```

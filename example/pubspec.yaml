@@ -28,4 +28,8 @@ dev_dependencies:
 
 
 flutter:
+  # The example is SPM only, even if SPM is turned off in the global Flutter config.
+  config:
+    enable-swift-package-manager: true
+
   uses-material-design: true
