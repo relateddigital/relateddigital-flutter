@@ -149,8 +149,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/relateddigital/visilabs-ios.git",
       "state" : {
-        "revision" : "ac7371bfc1cb7b7010b61255fb27c1f294a210d3",
-        "version" : "4.5.8"
+        "revision" : "4a5110a4c1256a3a6142c9f40ab7373a10f4cd3f",
+        "version" : "4.5.9"
       }
     }
   ],

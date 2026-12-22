@@ -1,16 +1,19 @@
 # relateddigital_flutter_example
 
-Demonstrates how to use the relateddigital_flutter plugin.
+Demonstrates how to use the relateddigital_flutter plugin. The iOS app uses Swift Package Manager only; there is no Podfile.
 
-## Getting Started
+## Run the example
 
-This project is a starting point for a Flutter application.
+1. Clone the repository into a folder named exactly `relateddigital_flutter` (with an underscore). With any other name, Xcode cannot resolve the local plugin package and shows `unable to override package 'relateddigital_flutter'`.
 
-A few resources to get you started if this is your first Flutter project:
+```bash
+git clone https://github.com/relateddigital/relateddigital-flutter.git relateddigital_flutter
+```
 
-- [Lab: Write your first Flutter app](https://flutter.dev/docs/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://flutter.dev/docs/cookbook)
+2. Use Flutter 3.44.8 (`fvm use`).
 
-For help getting started with Flutter, view our
-[online documentation](https://flutter.dev/docs), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+3. Add your Firebase files. They are not in the repository:
+   - `example/ios/Runner/GoogleService-Info.plist`
+   - `example/android/app/google-services.json`
+
+4. In `example`, run `flutter run`.
