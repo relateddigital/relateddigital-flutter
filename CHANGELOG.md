@@ -282,3 +282,4 @@ RDInitRequestModel(
 - iOS: Updated VisilabsIOS to 4.5.9 and Euromsg to 2.8.8. Euromsg 2.8.8 is required for carousel notifications to work with SPM.
 - iOS: Removed the Objective-C `RelatedDigitalPlugin` class. The plugin class is `SwiftRelatedDigitalPlugin`; apps that use `GeneratedPluginRegistrant` do not need to change anything.
 - Android: Updated visilabs-android to 6.7.9 and euromessage-android to 0.10.003.
+- Android: Added R8 rules to the plugin, so release builds with code shrinking on (the Flutter default) build and show in-app messages and stored notifications correctly. Apps do not need to add their own rules.
